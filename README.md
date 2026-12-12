@@ -1,4 +1,4 @@
-# Mesa Viva 1.0.3
+# Mesa Viva 1.0.5
 
 Juegos de mesa con videoconferencia WebRTC, sin cuenta. Proyecto independiente de ViolinViola.
 
@@ -38,3 +38,7 @@ Se han probado reglas de juegos y sintaxis JS. La videollamada real entre redes 
 - El anfitrión puede cambiar los colores antes de empezar, incluso si aún no ha llegado el rival. Los invitados ocupan el asiento libre automáticamente. Si ya hay jugadas, se pide confirmación para reiniciar e intercambiar los colores.
 - Nueva partida conserva los asientos; al cambiar entre ajedrez y damas se conservan también. La orientación automática sigue el asiento asignado. Las damas mantienen las fichas rojas y negras de las versiones anteriores.
 - Actualiza todos los navegadores antes de volver a crear una sala.
+
+## 1.0.5 — Copiar enlace
+
+En una sala, usa **Copiar enlace** para enviar la URL directamente al portapapeles y pegarla en cualquier aplicación. El botón muestra «✓ Copiado» cuando se completa. **Compartir enlace** sigue abriendo el menú del dispositivo (o copia el enlace si no existe ese menú). Si el navegador impide copiar, se ofrece la URL para copiar manualmente.
