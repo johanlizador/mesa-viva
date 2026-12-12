@@ -32,3 +32,9 @@ Se han probado reglas de juegos y sintaxis JS. La videollamada real entre redes 
 - El audio se transmite como flujo independiente de WebRTC a cada invitado, no por micrófono, y no entra en el detector de orador. No se sube a GitHub ni se guarda en servidor; los invitados reciben el audio en vivo, no una copia del archivo. El anfitrión debe seguir conectado y mantener la pestaña activa. Usa auriculares para evitar que el micrófono recoja la música ambiental.
 - MP3, WAV, M4A y otros formatos dependen del soporte del navegador. Los navegadores móviles pueden bloquear audio hasta que se pulse Activar sonido; si se pierde la conexión de música, pulsa Reconectar audio. Los invitados que llegan durante una pista escuchan desde el punto actual, con el pequeño retraso de red. La reproducción no tiene sincronización musical de precisión.
 - Las conexiones nuevas de audio usan PeerJS; pueden necesitar TURN en redes restrictivas. Se requiere actualizar todos los participantes a 1.0.3.
+
+## 1.0.4 — Orientación y colores
+- Ajedrez y damas: «Voltear tablero» gira únicamente tu vista, sin cambiar movimientos ni turnos. «Mi lado» recupera la orientación automática.
+- El anfitrión puede cambiar los colores antes de empezar, incluso si aún no ha llegado el rival. Los invitados ocupan el asiento libre automáticamente. Si ya hay jugadas, se pide confirmación para reiniciar e intercambiar los colores.
+- Nueva partida conserva los asientos; al cambiar entre ajedrez y damas se conservan también. La orientación automática sigue el asiento asignado. Las damas mantienen las fichas rojas y negras de las versiones anteriores.
+- Actualiza todos los navegadores antes de volver a crear una sala.
