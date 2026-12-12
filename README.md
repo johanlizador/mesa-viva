@@ -1,4 +1,4 @@
-# Mesa Viva 1.0.2
+# Mesa Viva 1.0.3
 
 Juegos de mesa con videoconferencia WebRTC, sin cuenta. Proyecto independiente de ViolinViola.
 
@@ -24,3 +24,11 @@ Crea un repositorio nuevo, por ejemplo `mesa-viva`. Sube los archivos de esta ca
 PeerJS 1.5.5 se carga desde jsDelivr y usa el servicio público de señalización de PeerJS. Los juegos locales no necesitan ese servicio. Audio/vídeo se transmite entre participantes mediante malla WebRTC. No se graba ni almacena la reunión. Cualquiera que tenga el enlace aleatorio puede entrar: no es autenticación fuerte. Se requiere HTTPS o localhost para medios. Las redes NAT restrictivas pueden requerir TURN, no incluido. Para producción configura señalización propia y un TURN con credenciales temporales; no publiques contraseñas permanentes en GitHub. La malla está limitada a seis participantes para reducir carga. No se garantiza disponibilidad de servicios públicos.
 
 Se han probado reglas de juegos y sintaxis JS. La videollamada real entre redes no se ha verificado porque el entorno de creación no puede acceder al CDN ni a PeerJS. Es necesario probar desde dos dispositivos con Internet antes de usarla en una reunión real.
+
+## Audio de juegos y de la sala
+
+- Los efectos se generan con Web Audio, sin archivos externos. Se reproducen al confirmar una jugada, tanto en local como en la sala, y se pueden desactivar o ajustar junto al tablero.
+- El anfitrión abre Audio de la sala, selecciona un archivo de su dispositivo y pulsa reproducir. Puede pausar, avanzar y quitar el archivo. El volumen para todos regula la señal enviada; Mi volumen regula únicamente la escucha local. Los invitados pueden ajustar su propio volumen o dejarlo a cero.
+- El audio se transmite como flujo independiente de WebRTC a cada invitado, no por micrófono, y no entra en el detector de orador. No se sube a GitHub ni se guarda en servidor; los invitados reciben el audio en vivo, no una copia del archivo. El anfitrión debe seguir conectado y mantener la pestaña activa. Usa auriculares para evitar que el micrófono recoja la música ambiental.
+- MP3, WAV, M4A y otros formatos dependen del soporte del navegador. Los navegadores móviles pueden bloquear audio hasta que se pulse Activar sonido; si se pierde la conexión de música, pulsa Reconectar audio. Los invitados que llegan durante una pista escuchan desde el punto actual, con el pequeño retraso de red. La reproducción no tiene sincronización musical de precisión.
+- Las conexiones nuevas de audio usan PeerJS; pueden necesitar TURN en redes restrictivas. Se requiere actualizar todos los participantes a 1.0.3.
