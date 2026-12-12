@@ -1,10 +1,10 @@
-# Mesa Viva 1.0
+# Mesa Viva 1.0.2
 
 Juegos de mesa con videoconferencia WebRTC, sin cuenta. Proyecto independiente de ViolinViola.
 
 ## Probar en Mac
 
-Descomprime el ZIP, abre Terminal en la carpeta `mesa-viva` y ejecuta `python3 -m http.server 8080`. Abre http://localhost:8080 en Chrome o Safari. También puedes ejecutar `bash Iniciar.command` desde la carpeta. Prueba los juegos sin entrar a una sala. Para probar una reunión, crea una sala y copia su enlace a otra ventana o perfil con otro nombre; usa auriculares o desactiva un micrófono para evitar acoples. Un enlace localhost solo funciona en la computadora que sirve la página.
+Descomprime el ZIP, abre Terminal en la carpeta `mesa-viva` y ejecuta `python3 -m http.server 8080`. Abre http://localhost:8080 en Chrome o Safari. También puedes ejecutar `bash Iniciar.command` desde la carpeta. Prueba los juegos sin entrar a una sala. Para probar una reunión, crea una sala y comparte su enlace con otra ventana o perfil; usa auriculares o desactiva un micrófono para evitar acoples. Un enlace localhost solo funciona en la computadora que sirve la página.
 
 ## Publicar en GitHub Pages
 
@@ -12,7 +12,7 @@ Crea un repositorio nuevo, por ejemplo `mesa-viva`. Sube los archivos de esta ca
 
 ## Uso
 
-- El anfitrión crea la sala, elige el juego y puede reiniciar. Los demás entran mediante enlace o código. Hasta seis personas; quienes no tengan asiento observan. Los asientos vacíos pueden ser ocupados. El anfitrión debe permanecer conectado; no se conserva la partida al cerrar la sala.
+- El anfitrión crea la sala, elige el juego y puede reiniciar. Los demás entran automáticamente al abrir el enlace, o manualmente por código. No se necesita nombre: se asigna Player 1, Player 2, etc., en orden de llegada, sin reutilizar números durante la sala. Se puede cambiar el nombre en cualquier momento. Cámara y micrófono empiezan apagados y se activan mediante sus botones. Hasta seis personas; quienes no tengan asiento observan. Los asientos vacíos pueden ser ocupados. El anfitrión debe permanecer conectado; no se conserva la partida al cerrar la sala.
 - Vista Orador: agranda automáticamente a la persona cuya voz predomina. Pulsa un vídeo para fijarlo o Automático para volver al seguimiento. Galería: todos los vídeos con tamaño similar.
 - Audio Orador: solo reproduce el audio de quien se detecta hablando. La detección necesita una breve ventana de voz y puede cortar el comienzo de una frase. Audio Todos: permite escuchar conversaciones simultáneas, como en una reunión Zoom normal. La elección de vista y audio es local.
 - Damas inglesas 8×8: captura obligatoria, saltos múltiples, coronación y empate tras 80 medias jugadas sin captura ni coronación. No incluye todas las reglas de torneos.

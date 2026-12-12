@@ -10,3 +10,6 @@
 .wooden-star .hole.target::before{background:#daf5a1;outline:2px solid #397634;box-shadow:0 0 0 1px #f8eecb}
 .wooden-star .hole:focus-visible{outline:2px solid #123e6a;outline-offset:0}
 @media(max-width:720px){.hexboard.wooden-star{width:100%;max-width:560px}.wooden-star .hole{width:6.05%}.wooden-star .hole.selected .wood-peg{box-shadow:0 0 0 2px #3b5d30}.wooden-star .hole.target::before{outline-width:1.5px}}
+
+/* 1.0.2: acceso sin registro */
+.meeting-actions h3{margin:0;font-size:18px;letter-spacing:-.4px}.meeting-actions p{margin:0}.meeting-actions #create{min-height:44px}.meeting-actions #newRoom{font-size:12px;min-height:40px}.rename-form{display:grid;gap:6px;margin:0 0 14px}.rename-form label{font-size:12px;color:var(--muted)}.rename-form>div{display:flex;gap:6px}.rename-form input{min-width:0}.rename-form button{flex:none}.rename-form .muted{font-size:11px}@media(max-width:720px){.meeting-actions input,.rename-form input{font-size:16px}.header-right #invite{max-width:112px;white-space:normal;line-height:1.2;min-height:40px}.rename-form input,.rename-form button{min-height:40px}}
