@@ -1,12 +1,12 @@
 import {LocalChess} from './chess-local.js';
-export const catalog={chess:{name:'Ajedrez',icon:'♞',desc:'Reglas completas · 2 jugadores',n:2},checkers:{name:'Damas',icon:'⛀',desc:'Damas inglesas · captura obligatoria',n:2},chinese:{name:'Damas chinas',icon:'✶',desc:'Estrella de 121 casillas · 2, 3, 4 o 6 jugadores',n:6},connect:{name:'Conecta 4',icon:'◉',desc:'Cuatro en línea · 2 jugadores',n:2},tic:{name:'Tres en raya',icon:'✕',desc:'Tres en línea · 2 jugadores',n:2}};
+export const catalog={chess:{name:'Ajedrez',icon:'♞',desc:'Reglas completas · 2 jugadores',n:2},checkers:{name:'Damas',icon:'⛀',desc:'Damas inglesas · captura obligatoria',n:2},chinese:{name:'Damas chinas',icon:'✶',desc:'Estrella de madera · 121 huecos · 2, 3, 4 o 6 jugadores',n:6},connect:{name:'Conecta 4',icon:'◉',desc:'Cuatro en línea · 2 jugadores',n:2},tic:{name:'Tres en raya',icon:'✕',desc:'Tres en línea · 2 jugadores',n:2}};
 export let Chess=LocalChess;export async function loadChess(){return true}
 export const colors=['#e9dbb9','#273647','#e06568','#62a7e8','#e6b650','#79c995'];
 const dirs=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]];
 export const holes=[];const tip=(q,r)=>{const s=-q-r;return q>4?0:r>4?1:s>4?2:q< -4?3:r< -4?4:s< -4?5:-1};
 for(let r=-8;r<=8;r++)for(let q=-8;q<=8;q++){let s=-q-r;let a=[q,r,s];if(a.every(v=>Math.abs(v)<=4)||a.some((v,i)=>Math.abs(v)>4&&Math.abs(v)<=8&&a.every((u,j)=>j===i||(Math.abs(u)<=4&&u*v<=0))))holes.push({q,r,id:`${q},${r}`,tip:tip(q,r)})}
 const holeSet=new Set(holes.map(h=>h.id));
-const arms={2:[0,3],3:[0,2,4],4:[0,1,3,4],6:[0,1,2,3,4,5]};
+const arms={2:[0,3],3:[0,1,2],4:[0,1,3,4],6:[4,0,5,1,3,2]};
 export function fresh(type,n=2){let g={type,turn:0,winner:null,log:[],n:type==='chinese'&&arms[n]?n:2};if(type==='chess')g.moves=[];if(type==='checkers'){g.board=Array(64).fill(null);for(let i=0;i<64;i++)if((Math.floor(i/8)+i%8)%2){if(i<24)g.board[i]={p:1,k:false};if(i>=40)g.board[i]={p:0,k:false}}g.chain=null;g.quiet=0}if(type==='chinese'){g.arms=arms[g.n];g.board={};for(const h of holes){let p=g.arms.indexOf(h.tip);if(p>=0)g.board[h.id]=p}}if(type==='connect')g.board=Array(42).fill(null);if(type==='tic')g.board=Array(9).fill(null);return g}
 export function chessFor(g){if(!Chess)return null;const c=new Chess();for(const m of g.moves)c.move(m);return c}
 function checkMoves(g,i,only=false){const piece=g.board[i];if(!piece||piece.p!==g.turn)return [];const r=Math.floor(i/8),c=i%8,dr=piece.k?[-1,1]:[piece.p===0?-1:1],out=[];for(const y of dr)for(const x of [-1,1]){let a=r+y,b=c+x;if(a<0||a>7||b<0||b>7)continue;let t=a*8+b,v=g.board[t];if(!v&&!only)out.push({to:t});if(v&&v.p!==piece.p){a+=y;b+=x;if(a>=0&&a<8&&b>=0&&b<8&&!g.board[a*8+b])out.push({to:a*8+b,cap:t})}}return out}
