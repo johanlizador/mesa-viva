@@ -1,10 +1,10 @@
-import {syncAudio} from './sync-audio.js?v=134';
-import {renderArtillery} from './artillery-ui.js?v=134';
-import {renderPool} from './pool-ui.js?v=134';
-import {dominoLegal,botMove} from './extras.js?v=134';
-import {effect,moveEffect} from './sound.js?v=134';
-import {roomAudio} from './room-audio.js?v=134';
-import {catalog,colors,holes,fresh,move,targets,chessFor,loadChess} from './games.js?v=134';
+import {syncAudio} from './sync-audio.js?v=135';
+import {renderArtillery} from './artillery-ui.js?v=135';
+import {renderPool} from './pool-ui.js?v=135';
+import {dominoLegal,botMove} from './extras.js?v=135';
+import {effect,moveEffect} from './sound.js?v=135';
+import {roomAudio} from './room-audio.js?v=135';
+import {catalog,colors,holes,fresh,move,targets,chessFor,loadChess} from './games.js?v=135';
 import {peerOptions,maxParticipants} from './config.js';
 const $=id=>document.getElementById(id), el=(tag,cls,txt)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
 let game=fresh('chess'), selected=null, chessReady=true, online=false, host=false, peer=null, me='', room='', people={}, seats=[null,null], connections=new Map(), hostConn=null, calls=new Map(), tiles=new Map(), meters=new Map(), local=null, audioCtx=null, dummyCanvas=null, active=null,pinned=null,view='speaker',focusAudio=true,lastSpeech=0, micOn=false,camOn=false,realMic=false,realCam=false,timer=null, session=0, revision=0, busy=false, ending=false;
