@@ -59,3 +59,17 @@ En una sala, usa **Copiar enlace** para enviar la URL directamente al portapapel
 - «Centrar partida» en pantallas pequeñas lleva a la zona del tablero y vídeo; «Ampliar llamada» oculta el tablero y permite regresar. Cámara y micrófono siempre accesibles en el panel; galería, fijación/automático y vista previa en «Más opciones de llamada». Chat, música y ajustes en un panel separado.
 - Se conserva la asignación de colores, el giro de tablero, invitaciones, audio compartido, efectos y todos los juegos.
 - Pruebas: sintaxis JavaScript, IDs y estructura HTML; composición estática en Chromium con seis participantes simulados (320×640, 390×844, 768×1024, 1024×768, 844×390 y 1440×900). No es una prueba real de WebRTC. Safari/iOS y conexiones reales requieren validación en dispositivos; la navegación local completa fue bloqueada por la política del entorno de pruebas.
+
+## 1.0.8 — Liberar la cámara al apagarla
+
+- Apagar cámara detiene las pistas físicas de vídeo con `MediaStreamTrack.stop()` y las retira del flujo local. La vista previa se limpia. No se altera el micrófono ni el audio compartido.
+- Se sustituye la pista de vídeo de los participantes por una pista sintética sin cámara, o `null` si el navegador no admite `captureStream`. Al encender se solicita una nueva pista de cámara. Si no se puede sustituir, se solicita renovar la conexión multimedia sin reiniciar la partida.
+- Si el usuario abandona la sala mientras espera el permiso, se descarta y detiene la pista cuando llega.
+- La liberación del indicador físico depende de que ninguna otra pestaña o aplicación esté usando la cámara.
+- Validación: sintaxis y simulación de pistas y conexiones; prueba de hardware y llamadas reales pendiente.
+
+## 1.0.9 — Rastro de la última jugada de ajedrez
+
+- Resalta las casillas de origen y destino en tonos dorados hasta la siguiente jugada válida; no cambia la lógica de juego.
+- Se deriva del historial sincronizado `game.moves`, por lo que funciona para anfitrión, invitados y espectadores, también con el tablero volteado o al entrar a una partida en curso.
+- Una nueva partida elimina el rastro; las selecciones y destinos legales siguen visibles. Las casillas incluyen etiquetas accesibles.

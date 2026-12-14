@@ -93,3 +93,11 @@
 @media(min-width:1101px){.gamehead-actions #centerPlay{display:none}}
 @media(max-width:1100px) and (orientation:portrait),(max-width:600px){.in-room .gamehead h1{font-size:20px;margin:2px 0}.in-room .gamehead-actions button{font-size:11px;padding:6px}.in-room .board-controls{gap:4px}.in-room .board-controls button{padding:5px 8px;min-height:36px}.in-room .seat{padding:5px 7px}}
 @media (orientation:landscape) and (max-height:550px) and (min-width:601px){.dock-head{flex-wrap:nowrap;gap:4px}.dock-head h2{font-size:12px}.dock-quick{flex:0 1 auto}.dock-quick button{min-height:32px;font-size:10px;padding:3px}.call-dock .media-controls button.media-toggle{min-height:40px}.call-dock .videos{max-height:36vh}}
+
+/* Última jugada de ajedrez: persiste hasta el siguiente movimiento. */
+.square.light.last-from{background:#e9dc86}
+.square.dark.last-from{background:#b5b85b}
+.square.light.last-to{background:#e3cb5c}
+.square.dark.last-to{background:#c0ad42}
+.square.last-from:not(.selected){box-shadow:inset 0 0 0 2px #74631d66}
+.square.last-to:not(.selected){box-shadow:inset 0 0 0 3px #74631da6}
