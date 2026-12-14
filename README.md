@@ -91,3 +91,6 @@ Juego original inspirado en la artillería por turnos clásica: equipos 1v1, 2v2
 
 ## Actualización 1.3 — Zumbido
 Botón Zumbido junto a cámara y micrófono. Envía aviso a los demás participantes humanos, con audio original y vibración si el navegador la admite. El anfitrión limita envíos por jugador a 6 segundos y globalmente a 2,5 segundos. En Dispositivos y sonido se puede desactivar sonido y vibración por separado. Safari iOS no admite normalmente navigator.vibrate; puede requerirse un toque previo para permitir audio. No incluye todavía el servidor híbrido.
+
+## 1.3.2
+Zumbido: solo una exclamación temporal en el vídeo del remitente, sonido y vibración conservados. Selector de inicio para los ocho juegos: cambia los asientos, conserva la regla de blancas primero y el turno de salida del dominó. Si hay progreso, solicita reiniciar.
