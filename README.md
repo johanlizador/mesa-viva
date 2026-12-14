@@ -144,3 +144,10 @@ Zumbido: solo una exclamación temporal en el vídeo del remitente, sonido y vib
 - El anfitrión distribuye cada zumbido autorizado a todos los participantes, incluido quien lo envía. El invitado remitente lo recibe por el mismo canal que los demás, sin reproducción duplicada.
 - Cada participante oye el MP3 y ve una sacudida breve de la página; se conserva la exclamación en el vídeo del remitente durante 4,5 segundos. Se respeta la preferencia de movimiento reducido del sistema y las opciones locales de sonido/vibración física.
 - Se conservan los límites de 6 segundos por remitente y 2,5 segundos para toda la sala. No cambia el audio musical, la salida del iPad ni la sincronización por órdenes.
+
+
+## 1.4.0 — Salida inteligente y volumen de música
+- Apagar el micrófono libera la captura física, manteniendo una pista silenciosa negociada para poder reactivar el micrófono sin salir de la sala. Mientras se solicita o usa el micrófono se pide `play-and-record`; al liberarlo se vuelve a `playback` si Audio Session API está disponible.
+- Se sigue la salida predeterminada del sistema (altavoz, audífonos, Bluetooth). Se revisa la ruta al detectar cambios de dispositivos, volver a la pestaña o terminar una interrupción de audio. Se puede elegir una salida específica cuando `setSinkId` está disponible; se vuelve a la automática si se detecta que desaparece. iPadOS no siempre informa cambios de ruta o permite elegir una salida desde la web.
+- Música sincronizada: volumen maestro y personal predeterminado al 100% (ganancia original, no amplificación); se evita atenuar al 56% de forma predeterminada. En iPad/iPhone manda el volumen del sistema.
+- Se conserva la reproducción nativa del MP3 completo, sin filtros de voz, ecualización ni cambios continuos de posición o velocidad. Solo se intenta recuperar si la reproducción se interrumpe. Con micrófono activo el sistema puede usar un perfil de llamada de menor calidad, especialmente con auriculares Bluetooth; no puede garantizarse estéreo y alta fidelidad simultáneos en todos los dispositivos.
