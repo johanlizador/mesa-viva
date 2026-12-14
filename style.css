@@ -33,3 +33,63 @@
 .conference-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.conference-tools button{flex:1;min-width:95px;min-height:44px;font-size:12px;padding:6px}.listening-controls{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin:10px 0 14px}.listening-controls label{font-size:12px;font-weight:650}.listening-controls button{min-height:44px;font-size:13px}.listening-controls small{grid-column:1/-1}.tilelabel .level{font-size:10px;flex-shrink:0}.tilelabel>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}.confoptions button{min-height:40px}.camera-dialog{width:min(460px,94vw);padding:18px}.preview-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.preview-stage{position:relative;aspect-ratio:16/10;display:grid;place-items:center;border-radius:12px;background:#101721;overflow:hidden;color:#bac8d7}.preview-stage video{width:100%;height:100%;object-fit:contain;transform:scaleX(-1);position:absolute;inset:0}.camera-dialog #previewAction{width:100%;min-height:44px}.camera-dialog p{min-height:36px}.conference-expanded main{display:block;max-width:1120px}.conference-expanded .library,.conference-expanded .gamepanel{display:none}.conference-expanded .conference{max-width:100%;width:100%}.conference-expanded .meeting-media{max-width:620px;margin-inline:auto}.conference-expanded .videos{grid-template-columns:repeat(3,minmax(0,1fr));max-width:100%;margin:auto}.conference-expanded .tile.focus{grid-column:1/3;grid-row:span 2;aspect-ratio:16/10}.conference-expanded .tile{aspect-ratio:16/10}.conference-expanded .rename-form,.conference-expanded .music-panel,.conference-expanded .settings,.conference-expanded .room-info,.conference-expanded .listening-controls{max-width:620px;margin-inline:auto}
 @media(max-width:720px){.meeting-media{padding:9px}.media-controls button.media-toggle{min-height:84px}.conference-tools button,.confoptions button{min-height:44px}.conference-expanded .tile.focus{grid-column:1/-1;grid-row:auto}.conference-expanded .videos{grid-template-columns:repeat(2,minmax(0,1fr))}.tilelabel .level{font-size:9px}.meeting-media .media-action{font-size:13px}.camera-dialog{padding:14px}.preview-heading button{min-height:44px}}
 @media (min-width:721px) and (max-width:1050px){.media-controls button.media-toggle{min-height:90px}.conference-tools button{min-height:44px}}
+
+/* 1.0.7 — a single live video dock, anchored to the game rather than to room settings. */
+.play-layout{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:16px}
+.play-layout .board-area{min-width:0;min-height:0;flex:none;container-type:inline-size}
+.play-layout .square{font-size:clamp(16px,9.5cqw,55px);touch-action:manipulation}
+.in-room main{grid-template-columns:170px minmax(0,1fr);align-items:start}
+.in-room .library{grid-column:1;grid-row:1/span 2;position:sticky;top:12px}
+.in-room .gamepanel,.in-room .conference{grid-column:2;min-width:0}
+.in-room .gamepanel{gap:0}
+.in-room .play-layout{grid-template-columns:minmax(0,1fr) minmax(230px,32%);grid-template-areas:'board dock';align-items:center}
+.in-room .board-area{grid-area:board}
+.call-dock{grid-area:dock;min-width:0;align-self:center;border:1px solid #354657;border-radius:14px;padding:10px;background:#121a24;scroll-margin-top:12px}
+.dock-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}.dock-head h2{font-size:15px;margin:0}
+.call-dock .videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height: min(50vh,440px);overflow:auto;overscroll-behavior:contain}
+.call-dock .tile{min-width:0;aspect-ratio:16/10}.call-dock .tile.focus{grid-column:1/-1;grid-row:auto;aspect-ratio:16/10}.call-dock .tile video{object-position:center;object-fit:contain}
+.call-dock .meeting-media{background:transparent;border:0;padding:0;margin:8px 0 4px}
+.call-dock .meeting-media .media-controls{gap:6px;margin:0}
+.call-dock .media-controls button.media-toggle{min-height:48px;flex-direction:row;gap:6px;padding:5px 4px}
+.call-dock .media-icon{flex:none;height:auto}.call-dock .media-icon svg{width:20px;height:20px}
+.call-dock .media-action{font-size:11px}.call-dock .media-state{display:none}
+.call-dock .media-summary{font-size:11px;margin:5px 0}
+.call-dock .conference-tools{gap:5px;margin:5px 0}.call-dock .conference-tools button{min-width:0;min-height:38px;font-size:11px;flex:1 1 29%;padding:5px}
+.call-dock .confoptions{margin:4px 0 0;gap:4px}.call-dock .confoptions button{min-height:38px;padding:5px 3px;font-size:11px}
+.room-extras>summary{font-weight:700;cursor:pointer;padding:8px 0}.room-extras{scroll-margin-top:12px}.room-extras #backToBoard{margin:5px 0 12px}.in-room .conference .confhead{display:none}.in-room .conference{width:100%;padding:12px 16px}.in-room #chatPanel{margin-top:12px}
+.in-room .squareboard,.in-room .hexboard.wooden-star{width:min(100%,560px, max(240px,calc(100dvh - 240px)))}
+.in-room .connect{width:min(100%,520px,max(240px,calc((100dvh - 240px)*1.15)))}
+.in-room .tictac{width:min(100%,420px,max(220px,calc(100dvh - 240px)))}
+/* Tablet and smaller desktops: library in one horizontal row. */
+@media(max-width:1100px){.in-room main{grid-template-columns:minmax(0,1fr);gap:10px;padding:10px}.in-room .library,.in-room .gamepanel,.in-room .conference{grid-column:1;grid-row:auto}.in-room .library{position:static;padding:6px}.in-room .library .section-label,.in-room .side-note{display:none}.in-room nav{display:flex;overflow:auto;gap:4px}.in-room nav button{white-space:nowrap;flex:1 0 auto;justify-content:center;padding:6px 9px}.in-room .gamepanel{padding:12px}.in-room .play-layout{grid-template-columns:minmax(0,1fr) minmax(220px,34%);gap:10px}}
+/* Portrait phones and tablets: compact fixed-height strip directly next to the board. */
+@media(max-width:1100px) and (orientation:portrait), (max-width:600px){
+ .in-room main{display:flex;flex-direction:column;gap:8px;padding:8px}.in-room .library,.in-room .gamepanel,.in-room .conference{width:100%}.in-room .library{order:0}.in-room .gamepanel{order:1;padding:9px}.in-room .conference{order:2}
+ .in-room .play-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:'dock' 'board';gap:8px}
+ .call-dock{padding:6px;align-self:stretch}.dock-head{margin-bottom:4px}.dock-head h2{font-size:12px}
+ .call-dock .videos{display:flex;align-items:stretch;gap:5px;height:clamp(72px,12vh,132px);max-height:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+ .call-dock .tile,.call-dock .tile.focus{flex:0 0 auto;width:clamp(90px,26%,210px);height:100%;aspect-ratio:auto}.call-dock .tile.focus{width:clamp(125px,46%,340px)}
+ .call-dock .avatar{font-size:23px}.call-dock .tilelabel{font-size:10px;padding:4px}.call-dock .tilelabel .level{font-size:9px}
+ .call-dock .meeting-media{margin:5px 0 2px}.call-dock .media-controls button.media-toggle{min-height:40px}.call-dock .media-summary{display:none}.call-dock .media-error{margin:5px 0}
+ .call-dock .conference-tools{margin:4px 0}.call-dock .conference-tools button,.call-dock .confoptions button{min-height:36px}
+ .in-room .squareboard,.in-room .hexboard.wooden-star{width:min(100%,620px)}.in-room .connect{width:min(100%,560px)}.in-room .tictac{width:min(100%,420px)}
+ .in-room .seats{margin-top:7px}.in-room .turn{margin:6px 0}.in-room .board-controls{margin-bottom:5px}.in-room .gamefoot{margin-top:9px}
+}
+/* Short landscape phones: keep the board and video side by side, with the board fully visible if space permits. */
+@media (orientation:landscape) and (max-height:550px) and (min-width:601px){
+ .in-room main{padding:6px;gap:6px}.in-room .play-layout{grid-template-columns:minmax(0,1fr) minmax(190px,34%);gap:8px}.in-room .gamepanel{padding:8px}.call-dock{padding:6px}.call-dock .videos{max-height:42vh}.in-room .squareboard,.in-room .hexboard.wooden-star{width:min(100%,max(220px,calc(100dvh - 100px)))}.in-room .connect,.in-room .tictac{width:min(100%,max(210px,calc(100dvh - 100px)))}.call-dock .media-summary{display:none}.call-dock .conference-tools button,.call-dock .confoptions button{min-height:36px}
+}
+/* Expanded conference reuses the same live elements; no stream is moved or recreated. */
+.in-room.conference-expanded main{display:block;max-width:1120px}.in-room.conference-expanded .library{display:none}.in-room.conference-expanded .gamepanel{display:block;padding:10px;margin-bottom:10px}.in-room.conference-expanded .gamepanel>.gamehead,.in-room.conference-expanded .gamepanel>.seats,.in-room.conference-expanded .gamepanel>.turn,.in-room.conference-expanded .gamepanel>.board-controls,.in-room.conference-expanded .board-area,.in-room.conference-expanded .gamepanel>.gamefoot{display:none!important}
+.in-room.conference-expanded .play-layout{display:block}.in-room.conference-expanded .call-dock{border:0;padding:5px;background:transparent;max-width:100%}
+.in-room.conference-expanded .videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:auto;max-height:none;overflow:visible}.in-room.conference-expanded .tile,.in-room.conference-expanded .tile.focus{width:auto;height:auto;aspect-ratio:16/10}.in-room.conference-expanded .tile.focus{grid-column:1/3;grid-row:span 2}.in-room.conference-expanded .meeting-media,.in-room.conference-expanded .confoptions{max-width:620px;margin-inline:auto}.in-room.conference-expanded .media-summary{display:block}
+@media(max-width:720px){.in-room.conference-expanded .videos{grid-template-columns:repeat(2,minmax(0,1fr))}.in-room.conference-expanded .tile.focus{grid-column:1/-1;grid-row:auto}}
+@supports(padding:max(0px)){body{padding-bottom:env(safe-area-inset-bottom)}.in-room main{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}}
+/* The most-used controls remain visible, secondary tools are one tap away. */
+.dock-head{flex-wrap:wrap}.dock-head h2{flex:1 1 auto}.dock-quick{display:flex;gap:4px;flex:1 0 100%}.dock-quick button{flex:1;min-width:0;min-height:38px;padding:5px;font-size:11px}.call-options{font-size:11px;color:var(--muted);margin-top:4px}.call-options>summary{cursor:pointer;padding:5px 0}.call-options .conference-tools button{min-height:38px}.call-dock #unlockAudio{width:100%;font-size:12px;min-height:40px;margin-top:4px}.call-dock .media-summary{display:none}.call-dock:has(.media-error:not([hidden])) .media-summary{display:block}
+@media(max-width:1100px) and (orientation:portrait),(max-width:600px){.dock-head{flex-wrap:nowrap;gap:4px}.dock-head h2{font-size:12px;flex:1 1 auto}.dock-head .pill{padding:3px 6px}.dock-quick{flex:0 1 auto;gap:3px}.dock-quick button{min-height:32px;padding:4px;font-size:10px}.call-dock .media-controls button.media-toggle{min-height:44px}.call-options>summary{padding:4px 0}.in-room:not(.conference-expanded) .call-dock{position:sticky;top:0;z-index:5;box-shadow:0 4px 16px #0005}.in-room.conference-expanded .call-dock{position:static}.in-room.conference-expanded .dock-quick{flex:0 1 auto}}
+@media(max-width:370px){.dock-head h2{font-size:11px}.dock-quick button{font-size:9px;padding:3px}.call-dock .media-action{font-size:10px}.call-dock .tilelabel .level{display:none}}
+.play-layout .squareboard{container-type:inline-size}.gamehead-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}.gamehead-actions #centerPlay{font-size:12px}.play-layout{scroll-margin-top:6px}
+@media(min-width:1101px){.gamehead-actions #centerPlay{display:none}}
+@media(max-width:1100px) and (orientation:portrait),(max-width:600px){.in-room .gamehead h1{font-size:20px;margin:2px 0}.in-room .gamehead-actions button{font-size:11px;padding:6px}.in-room .board-controls{gap:4px}.in-room .board-controls button{padding:5px 8px;min-height:36px}.in-room .seat{padding:5px 7px}}
+@media (orientation:landscape) and (max-height:550px) and (min-width:601px){.dock-head{flex-wrap:nowrap;gap:4px}.dock-head h2{font-size:12px}.dock-quick{flex:0 1 auto}.dock-quick button{min-height:32px;font-size:10px;padding:3px}.call-dock .media-controls button.media-toggle{min-height:40px}.call-dock .videos{max-height:36vh}}

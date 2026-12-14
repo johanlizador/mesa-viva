@@ -1,4 +1,4 @@
-# Mesa Viva 1.0.6
+# Mesa Viva 1.0.7
 
 Juegos de mesa con videoconferencia WebRTC, sin cuenta. Proyecto independiente de ViolinViola.
 
@@ -51,3 +51,11 @@ En una sala, usa **Copiar enlace** para enviar la URL directamente al portapapel
 - Escuchar: Solo al orador o A todos. Si el navegador bloquea la reproducción aparece Activar sonido de llamada.
 - Si una conexión no tiene un canal multimedia que permita sustituir una pista, se solicita recrear la conexión de vídeo/voz sin reiniciar la partida.
 - No hay cambio de servidor ni de permisos predeterminados. Se mantiene la limitación de redes sin TURN y la necesidad de probar en Safari real.
+
+## 1.0.7 — Vídeo junto al tablero
+
+- La misma videoconferencia permanece conectada junto a todos los juegos; los elementos de vídeo no se trasladan ni se recrean cuando cambia la orientación o el modo de vista.
+- Escritorio y tablet horizontal: tablero y vídeo lado a lado. Celular horizontal: distribución lateral compacta. Tablet y celular vertical: tira de vídeo justo encima del tablero, con desplazamiento horizontal de participantes y posición adhesiva durante el desplazamiento por la zona de juego.
+- «Centrar partida» en pantallas pequeñas lleva a la zona del tablero y vídeo; «Ampliar llamada» oculta el tablero y permite regresar. Cámara y micrófono siempre accesibles en el panel; galería, fijación/automático y vista previa en «Más opciones de llamada». Chat, música y ajustes en un panel separado.
+- Se conserva la asignación de colores, el giro de tablero, invitaciones, audio compartido, efectos y todos los juegos.
+- Pruebas: sintaxis JavaScript, IDs y estructura HTML; composición estática en Chromium con seis participantes simulados (320×640, 390×844, 768×1024, 1024×768, 844×390 y 1440×900). No es una prueba real de WebRTC. Safari/iOS y conexiones reales requieren validación en dispositivos; la navegación local completa fue bloqueada por la política del entorno de pruebas.
