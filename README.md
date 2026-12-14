@@ -115,3 +115,8 @@ Zumbido: solo una exclamación temporal en el vídeo del remitente, sonido y vib
 
 - Cada orden del anfitrión se programa con el reloj compartido y la posición de inicio en segundos. Entre órdenes, el reproductor local sigue a velocidad normal (1×), sin saltos ni correcciones de velocidad.
 - El ping se sigue midiendo, sin modificar la reproducción activa. Se elimina el ajuste personal de posición. La pausa y el avance toman como referencia la posición del anfitrión. Un invitado que llega tarde, termina de descargar o recupera un bloqueo puede incorporarse una sola vez en la posición correspondiente. La sincronía puede desviarse por diferencias de reloj, búfer y hardware; no se corrige automáticamente.
+
+## 1.3.6 — Rastro de damas chinas
+
+- Conserva el último movimiento aceptado en el estado de la partida, compartido con todos los jugadores. El origen lleva un anillo discontinuo, el destino uno continuo, unidos por una línea del color de la ficha. En saltos múltiples muestra una ruta legal mínima calculada por el motor, ya que la interfaz elige solamente origen y destino. El rastro dura hasta la siguiente jugada o reinicio.
+- Compatible con el registro de jugadas de anfitriones anteriores. No cambia las reglas ni el sistema de audio 1.3.5.
