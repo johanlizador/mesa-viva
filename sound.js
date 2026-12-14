@@ -3,10 +3,12 @@ export function moveEffect(before, after){
   if(before.type!==after.type || after.log.length!==before.log.length+1)return null;
   const s=after.log.at(-1)||'';
   if(after.winner!==null)return after.winner==='draw'?'draw':'win';
+  if(after.type==='artillery')return 'capture';
+  if(after.type==='pool')return after.balls.length<before.balls.length?'drop':'wood';
   if(after.type==='chess')return s.includes('+')?'check':s.includes('x')?'capture':s.includes('=')?'crown':'wood';
   if(after.type==='checkers')return after.board.some((p,i)=>p?.k&&!before.board[i]?.k)&&after.board.filter(p=>p?.k).length>before.board.filter(p=>p?.k).length?'crown':s.includes('×')?'capture':'wood';
   if(after.type==='chinese'){const m=s.match(/(-?\d+),(-?\d+) → (-?\d+),(-?\d+)/);return m&&Math.max(Math.abs(m[1]-m[3]),Math.abs(m[2]-m[4]),Math.abs(+m[1]+ +m[2]-m[3]-m[4]))>1?'jump':'wood'}
-  return after.type==='connect'?'drop':'tap';
+  return after.type==='domino'?'wood':after.type==='connect'?'drop':'tap';
 }
 export function effect(ctx,type,volume){
  if(!ctx||ctx.state!=='running'||!type||volume<=0)return;
