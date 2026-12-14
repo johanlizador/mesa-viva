@@ -138,3 +138,9 @@ Zumbido: solo una exclamación temporal en el vídeo del remitente, sonido y vib
 - Recuperación automática en interacciones normales, sin botón obligatorio. Pruebas opcionales de MP3 y tono al pie de página, disponibles antes de entrar a una sala.
 - Se conserva la sincronización por órdenes de Play/Pause/posición; no se ajusta el audio durante la reproducción.
 - La versión aparece al pie de página para comprobar que GitHub Pages ya publicó la actualización.
+
+
+## 1.3.9 — Zumbido para toda la sala
+- El anfitrión distribuye cada zumbido autorizado a todos los participantes, incluido quien lo envía. El invitado remitente lo recibe por el mismo canal que los demás, sin reproducción duplicada.
+- Cada participante oye el MP3 y ve una sacudida breve de la página; se conserva la exclamación en el vídeo del remitente durante 4,5 segundos. Se respeta la preferencia de movimiento reducido del sistema y las opciones locales de sonido/vibración física.
+- Se conservan los límites de 6 segundos por remitente y 2,5 segundos para toda la sala. No cambia el audio musical, la salida del iPad ni la sincronización por órdenes.
