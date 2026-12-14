@@ -120,3 +120,13 @@ Zumbido: solo una exclamación temporal en el vídeo del remitente, sonido y vib
 
 - Conserva el último movimiento aceptado en el estado de la partida, compartido con todos los jugadores. El origen lleva un anillo discontinuo, el destino uno continuo, unidos por una línea del color de la ficha. En saltos múltiples muestra una ruta legal mínima calculada por el motor, ya que la interfaz elige solamente origen y destino. El rastro dura hasta la siguiente jugada o reinicio.
 - Compatible con el registro de jugadas de anfitriones anteriores. No cambia las reglas ni el sistema de audio 1.3.5.
+
+
+## 1.3.7 — Salida de música nativa y autorización al entrar
+
+- El enlace de invitación presenta Entrar a jugar, en lugar de entrar automáticamente sin interacción. El mismo toque autoriza el reproductor nativo, sin botón adicional de música. Las reconexiones siguen siendo automáticas.
+- La música MP3 usa la salida nativa de HTMLAudioElement y no el AudioContext de la videollamada; se conserva el mismo elemento al cambiar de canción.
+- El estado local solo confirma reproducción cuando play() se resuelve; un bloqueo se puede recuperar con una interacción normal del juego.
+- En iPad/iPhone el volumen audible lo controla el dispositivo; el control web puede silenciar, pero los niveles intermedios pueden no aplicarse. En otros navegadores se usa el volumen local multiplicado por el volumen maestro.
+- No se añaden correcciones de posición/velocidad en tiempo real: solo órdenes del anfitrión o incorporación/recuperación de una reproducción no iniciada o interrumpida.
+- Pruebas de sintaxis y simulación de reproductor, no prueba física en iPad.
