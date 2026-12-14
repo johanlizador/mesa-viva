@@ -159,3 +159,9 @@ Zumbido: solo una exclamación temporal en el vídeo del remitente, sonido y vib
 
 ## 1.4.2 — Voz privada en directo
 Pulsa 🔒 en los recuadros de vídeo de uno o varios participantes para dirigir tu micrófono solo a ellos. Pulsa nuevamente para retirar un destinatario. Si no queda ninguno, nadie escucha tu voz; usa «Volver a todos» para recuperar el canal general explícitamente. El modo persiste al apagar/encender el micrófono, pero se restablece al salir de la sala. Si un destinatario se desconecta, no se vuelve al canal público automáticamente. Cada conexión WebRTC recibe una pista de micrófono clonada y controlada localmente; las conexiones no seleccionadas reciben silencio. La música, el vídeo y los zumbidos siguen siendo compartidos. Todos deben actualizar a esta versión para ver los indicadores correctos. Los audios no se graban. La privacidad no impide que un destinatario autorizado pueda grabar o repetir lo que escucha.
+
+
+## 1.4.3 — Vibración física y diagnóstico
+- Cada zumbido aceptado solicita una secuencia de vibración de 1,23 s (300, 90 de pausa, 300, 90 de pausa, 450 ms), sin alterar la sacudida visual, el audio ni la voz privada.
+- Se comprueba la compatibilidad, visibilidad de la pestaña y activación previa. Si falta activación, se reintenta una sola vez con la siguiente interacción dentro de tres segundos. Se respeta el ajuste local de vibración y se cancela al salir.
+- Diagnóstico al pie de página: Probar vibración verifica localmente la solicitud, sin enviar un zumbido a la sala. Una solicitud aceptada no confirma que el motor haya vibrado. Android depende del navegador, hardware y ajustes; WebKit de iOS no admite esta API.
