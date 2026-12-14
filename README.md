@@ -88,3 +88,6 @@ Pool de ocho bolas, dos jugadores o IA. Vista cenital y perspectiva 3D simulada 
 
 ## 1.3 — Cañones del cielo
 Juego original inspirado en la artillería por turnos clásica: equipos 1v1, 2v2 y 3v3, cuatro vehículos, S1/S2/SS, viento, gravedad, terreno de altura deformable, delay, objetos limitados, IA y repetición animada. El anfitrión resuelve cada disparo. Los gráficos y valores son propios; no reproduce mapas, sprites ni todos los sistemas del juego original. La selección de vehículo se realiza en el primer turno de cada jugador. No incluye tienda ni cuentas. 
+
+## Actualización 1.3 — Zumbido
+Botón Zumbido junto a cámara y micrófono. Envía aviso a los demás participantes humanos, con audio original y vibración si el navegador la admite. El anfitrión limita envíos por jugador a 6 segundos y globalmente a 2,5 segundos. En Dispositivos y sonido se puede desactivar sonido y vibración por separado. Safari iOS no admite normalmente navigator.vibrate; puede requerirse un toque previo para permitir audio. No incluye todavía el servidor híbrido.
