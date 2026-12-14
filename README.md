@@ -151,3 +151,11 @@ Zumbido: solo una exclamación temporal en el vídeo del remitente, sonido y vib
 - Se sigue la salida predeterminada del sistema (altavoz, audífonos, Bluetooth). Se revisa la ruta al detectar cambios de dispositivos, volver a la pestaña o terminar una interrupción de audio. Se puede elegir una salida específica cuando `setSinkId` está disponible; se vuelve a la automática si se detecta que desaparece. iPadOS no siempre informa cambios de ruta o permite elegir una salida desde la web.
 - Música sincronizada: volumen maestro y personal predeterminado al 100% (ganancia original, no amplificación); se evita atenuar al 56% de forma predeterminada. En iPad/iPhone manda el volumen del sistema.
 - Se conserva la reproducción nativa del MP3 completo, sin filtros de voz, ecualización ni cambios continuos de posición o velocidad. Solo se intenta recuperar si la reproducción se interrumpe. Con micrófono activo el sistema puede usar un perfil de llamada de menor calidad, especialmente con auriculares Bluetooth; no puede garantizarse estéreo y alta fidelidad simultáneos en todos los dispositivos.
+
+
+## 1.4.1 — Zumbido con sacudida intensa
+- La sacudida visual dura 1,25 segundos, con desplazamientos irregulares de hasta 24 px en horizontal y 12 px en vertical, y desacelera en el tramo final.
+- Se mantiene el retorno a la posición original y la preferencia de movimiento reducido. No se modifica el sonido, la vibración física, la distribución del zumbido ni la sincronización de música.
+
+## 1.4.2 — Voz privada en directo
+Pulsa 🔒 en los recuadros de vídeo de uno o varios participantes para dirigir tu micrófono solo a ellos. Pulsa nuevamente para retirar un destinatario. Si no queda ninguno, nadie escucha tu voz; usa «Volver a todos» para recuperar el canal general explícitamente. El modo persiste al apagar/encender el micrófono, pero se restablece al salir de la sala. Si un destinatario se desconecta, no se vuelve al canal público automáticamente. Cada conexión WebRTC recibe una pista de micrófono clonada y controlada localmente; las conexiones no seleccionadas reciben silencio. La música, el vídeo y los zumbidos siguen siendo compartidos. Todos deben actualizar a esta versión para ver los indicadores correctos. Los audios no se graban. La privacidad no impide que un destinatario autorizado pueda grabar o repetir lo que escucha.
