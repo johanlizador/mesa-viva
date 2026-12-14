@@ -121,3 +121,6 @@
 .chinese-last-move{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 8px;color:var(--text);font-size:12px;line-height:1.4;text-align:center;margin:2px 0 4px}
 .chinese-last-dot{width:12px;height:12px;border:1px solid #b7b7b7;border-radius:50%;flex:none}
 .chinese-trail-key{color:var(--muted);font-size:11px}
+
+/* Optional local sound diagnostics, accessible outside or inside rooms. */
+.audio-diagnostics{max-width:660px;margin:0 auto 12px;text-align:left;padding:8px 12px}.audio-diagnostics summary{cursor:pointer}.audio-diagnostics p{margin:7px 0;font-size:.85rem}.audio-diagnostics .compact-tools{flex-wrap:wrap}

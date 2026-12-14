@@ -130,3 +130,11 @@ Zumbido: solo una exclamación temporal en el vídeo del remitente, sonido y vib
 - En iPad/iPhone el volumen audible lo controla el dispositivo; el control web puede silenciar, pero los niveles intermedios pueden no aplicarse. En otros navegadores se usa el volumen local multiplicado por el volumen maestro.
 - No se añaden correcciones de posición/velocidad en tiempo real: solo órdenes del anfitrión o incorporación/recuperación de una reproducción no iniciada o interrumpida.
 - Pruebas de sintaxis y simulación de reproductor, no prueba física en iPad.
+
+
+## 1.3.8 — Diagnóstico y salida de audio iPad
+- Usa `navigator.audioSession.type` en iPad/iPhone cuando está disponible: `playback` sin captura de micrófono, `play-and-record` durante la captura. No fuerza la salida física ni puede detectar silencio del altavoz.
+- El zumbido usa un elemento HTMLAudio persistente y autorizado al entrar; Web Audio es alternativa si la reproducción nativa falla.
+- Recuperación automática en interacciones normales, sin botón obligatorio. Pruebas opcionales de MP3 y tono al pie de página, disponibles antes de entrar a una sala.
+- Se conserva la sincronización por órdenes de Play/Pause/posición; no se ajusta el audio durante la reproducción.
+- La versión aparece al pie de página para comprobar que GitHub Pages ya publicó la actualización.
