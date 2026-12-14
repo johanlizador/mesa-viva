@@ -1,4 +1,4 @@
-# Mesa Viva 1.0.5
+# Mesa Viva 1.0.6
 
 Juegos de mesa con videoconferencia WebRTC, sin cuenta. Proyecto independiente de ViolinViola.
 
@@ -42,3 +42,12 @@ Se han probado reglas de juegos y sintaxis JS. La videollamada real entre redes 
 ## 1.0.5 — Copiar enlace
 
 En una sala, usa **Copiar enlace** para enviar la URL directamente al portapapeles y pegarla en cualquier aplicación. El botón muestra «✓ Copiado» cuando se completa. **Compartir enlace** sigue abriendo el menú del dispositivo (o copia el enlace si no existe ese menú). Si el navegador impide copiar, se ofrece la URL para copiar manualmente.
+
+## 1.0.6 — Videoconferencia más intuitiva
+
+- Botones grandes con iconos, texto y estado de cámara/micrófono; mensajes de permiso específicos. Ambos comienzan apagados.
+- Probar mi cámara antes de crear la sala (prueba privada); Mi cámara dentro de la llamada (muestra la imagen local).
+- Ampliar llamada oculta el tablero sin cerrar la partida; Volver al juego lo restaura. Vista del orador y galería siguen disponibles.
+- Escuchar: Solo al orador o A todos. Si el navegador bloquea la reproducción aparece Activar sonido de llamada.
+- Si una conexión no tiene un canal multimedia que permita sustituir una pista, se solicita recrear la conexión de vídeo/voz sin reiniciar la partida.
+- No hay cambio de servidor ni de permisos predeterminados. Se mantiene la limitación de redes sin TURN y la necesidad de probar en Safari real.
